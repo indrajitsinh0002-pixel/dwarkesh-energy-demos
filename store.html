@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VELOURA — Botanical Skincare (Demo by Dwarkesh Energy)</title>
+  <meta name="description" content="Live demo D2C storefront for a botanical skincare brand, built by Dwarkesh Energy — category filters, live cart drawer and free-shipping progress bar." />
+  <meta property="og:title" content="VELOURA Botanical Skincare — Demo by Dwarkesh Energy" />
+  <meta property="og:description" content="Live demo D2C storefront — category filters, live cart drawer and free-shipping progress bar." />
+  <meta property="og:image" content="./logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    h1, .logo { font-family: 'Playfair Display', serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #fdfcfb; color: #111; line-height: 1.5; overflow-x: hidden; }
+
+    .topbar { background: linear-gradient(90deg, #111, #1f3328, #111); color: #fef3c7; text-align: center; padding: 9px 12px; font-size: 0.78rem; letter-spacing: 1.2px; font-weight: 600; }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6%;
+      border-bottom: 1px solid #eceae4;
+      position: sticky;
+      top: 0;
+      background: rgba(253, 252, 251, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 40;
+    }
+    .nav-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-img { height: 40px; width: auto; border-radius: 8px; background: #fff; padding: 2px 6px; object-fit: contain; }
+    .logo-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .logo { font-weight: 800; font-size: 1.45rem; letter-spacing: 2.5px; color: #111; }
+    .demo-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: #14532d;
+      color: #fef3c7;
+      padding: 3px 7px;
+      border-radius: 50px;
+      box-shadow: 0 0 10px rgba(20, 83, 45, 0.35);
+    }
+
+    .cart-btn { background: #111; color: #fff; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-weight: 700; font-size: 0.9rem; transition: 0.25s; box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+    .cart-btn:hover { background: #14532d; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(20,83,45,0.35); }
+
+    .hero {
+      position: relative;
+      height: 440px;
+      background: linear-gradient(rgba(10,20,15,0.4), rgba(10,20,15,0.62)), url('https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1200&q=80') center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); margin-bottom: 12px; font-weight: 800; text-shadow: 0 0 30px rgba(254, 243, 199, 0.58); }
+    .hero p { max-width: 520px; margin: 0 auto 24px; opacity: 0.95; font-size: 1.05rem; }
+    .hero a { background: #fff; color: #111; padding: 13px 30px; border-radius: 50px; text-decoration: none; font-weight: 700; transition: 0.3s; box-shadow: 0 0 25px rgba(255,255,255,0.45); display: inline-block; }
+    .hero a:hover { transform: translateY(-2px); background: #fef3c7; box-shadow: 0 0 35px rgba(254, 243, 199, 0.78); }
+
+    .wrap { max-width: 1150px; margin: auto; padding: 55px 6%; }
+    .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 34px; flex-wrap: wrap; }
+    .f-btn { background: #f4f4f0; border: 1px solid #e5e5df; padding: 9px 20px; border-radius: 50px; cursor: pointer; font-weight: 600; color: #444; transition: 0.25s; }
+    .f-btn.active, .f-btn:hover { background: #111; color: #fff; border-color: #111; box-shadow: 0 4px 14px rgba(0,0,0,0.2); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px; }
+    .card { background: #fff; border: 1px solid #eceae4; border-radius: 20px; overflow: hidden; transition: 0.3s; display: flex; flex-direction: column; justify-content: space-between; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(20, 83, 45, 0.1); border-color: #bbf7d0; }
+    .card img { width: 100%; height: 245px; object-fit: cover; background: #f8faf8; transition: 0.4s; display: block; }
+    .card:hover img { transform: scale(1.04); }
+    .info { padding: 20px; }
+    .cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: #15803d; font-weight: 700; }
+    .info h3 { margin: 5px 0 6px; font-size: 1.15rem; }
+    .price { font-weight: 800; font-size: 1.15rem; margin-bottom: 14px; color: #111; }
+    .add-btn { width: 100%; background: #111; color: #fff; border: none; padding: 12px; border-radius: 12px; cursor: pointer; font-weight: 700; transition: 0.25s; }
+    .add-btn:hover { background: #14532d; box-shadow: 0 6px 18px rgba(20,83,45,0.3); }
+
+    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.45); opacity: 0; pointer-events: none; transition: 0.3s; z-index: 90; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 340px;
+      max-width: 90vw;
+      height: 100%;
+      background: #fff;
+      box-shadow: -6px 0 30px rgba(0,0,0,0.2);
+      padding: 24px;
+      transition: 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 99;
+    }
+    .drawer.open { right: 0; }
+    .ship-bar { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 10px; border-radius: 10px; font-size: 0.85rem; color: #14532d; font-weight: 700; margin-bottom: 16px; text-align: center; }
+    #items { max-height: 55vh; overflow-y: auto; }
+    .c-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; font-size: 0.92rem; gap: 8px; }
+    .rm { background: none; border: none; color: #dc2626; cursor: pointer; font-weight: 700; margin-left: 8px; }
+    footer { text-align: center; padding: 36px 6%; border-top: 1px solid #eceae4; color: #555; font-size: 0.9rem; }
+
+    .social-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+    .s-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; text-decoration: none; color: #fff !important; transition: 0.25s; }
+    .s-btn:hover { transform: translateY(-2px); opacity: 0.92; }
+    .s-wa { background: #25d366; }
+    .s-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .s-gm { background: #ea4335; }
+    .s-li { background: #0a66c2; }
+
+    @media (max-width: 600px) {
+      .hero { height: 370px; }
+      .logo { font-size: 1.15rem; letter-spacing: 1.5px; }
+      .nav-logo-img { height: 34px; }
+      .cart-btn { padding: 8px 14px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">✨ FREE SHIPPING ON ORDERS ABOVE ₹999 • COD AVAILABLE</div>
+  <nav>
+    <a href="#" class="nav-brand">
+      <img src="./logo.png" alt="Dwarkesh Energy Logo" class="nav-logo-img" />
+      <div class="logo-wrap">
+        <div class="logo">VELOURA</div>
+        <span class="demo-tag">Demo</span>
+      </div>
+    </a>
+    <button type="button" class="cart-btn" onclick="toggleCart()">Bag (<span id="count">0</span>)</button>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <h1>Pure Botanical Glow</h1>
+      <p>Clinically backed, clean skincare crafted for everyday radiance.</p>
+      <a href="#shop">Shop Collection</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="shop">
+    <div class="filters">
+      <button type="button" class="f-btn active" onclick="filterProd('all', this)">All Products</button>
+      <button type="button" class="f-btn" onclick="filterProd('serum', this)">Serums</button>
+      <button type="button" class="f-btn" onclick="filterProd('cleanser', this)">Cleansers</button>
+    </div>
+
+    <div class="grid">
+      <div class="card prod" data-cat="serum">
+        <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" alt="Vitamin C Serum" loading="lazy" />
+        <div class="info"><div class="cat">Serum</div><h3>Glow Vitamin C 15%</h3><div class="price">₹649</div><button type="button" class="add-btn" onclick="addCart('Glow Vitamin C 15%', 649)">Add to Bag</button></div>
+      </div>
+      <div class="card prod" data-cat="cleanser">
+        <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" alt="Green Tea Cleanser" loading="lazy" />
+        <div class="info"><div class="cat">Cleanser</div><h3>Matcha Gentle Foam</h3><div class="price">₹449</div><button type="button" class="add-btn" onclick="addCart('Matcha Gentle Foam', 449)">Add to Bag</button></div>
+      </div>
+      <div class="card prod" data-cat="serum">
+        <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=600&q=80" alt="Hydra Drops" loading="lazy" />
+        <div class="info"><div class="cat">Serum</div><h3>Hyaluronic Dew Drops</h3><div class="price">₹599</div><button type="button" class="add-btn" onclick="addCart('Hyaluronic Dew Drops', 599)">Add to Bag</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="backdrop" id="backdrop" onclick="toggleCart()"></div>
+  <div class="drawer" id="drawer">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3>Your Bag</h3>
+        <button type="button" onclick="toggleCart()" style="border:none; background:none; font-size:1.3rem; cursor:pointer;" aria-label="Close Cart">✕</button>
+      </div>
+      <div class="ship-bar" id="ship-msg">Add ₹999 for Free Express Shipping</div>
+      <div id="items">Your bag is empty.</div>
+    </div>
+    <div>
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; margin-bottom:12px;">
+        <span>Total</span><span>₹<span id="total">0</span></span>
+      </div>
+      <button type="button" class="add-btn" onclick="checkoutWA()">Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Want a D2C Store like this? Connect with Dwarkesh Energy:</p>
+    <div class="social-btns">
+      <a href="https://wa.me/917041974293" target="_blank" rel="noopener noreferrer" class="s-btn s-wa">💬 WhatsApp</a>
+      <a href="https://www.instagram.com/dwarkesh_energy777?evlk=MTFmN2U3YnlpeGl0cg==" target="_blank" rel="noopener noreferrer" class="s-btn s-ig">📸 Instagram</a>
+      <a href="mailto:dwarkeshenergy3101@gmail.com" class="s-btn s-gm">✉️ Gmail</a>
+      <a href="https://www.linkedin.com/in/indrajitsinh-solanki-14592844a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="s-btn s-li">💼 LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    let cart = [];
+    function toggleCart() {
+      document.getElementById('drawer').classList.toggle('open');
+      document.getElementById('backdrop').classList.toggle('open');
+    }
+    function addCart(name, price) {
+      cart.push({ name, price });
+      render();
+      document.getElementById('drawer').classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    }
+    function removeCart(idx) {
+      cart.splice(idx, 1);
+      render();
+    }
+    function render() {
+      document.getElementById('count').innerText = cart.length;
+      const tot = cart.reduce((s, i) => s + i.price, 0);
+      document.getElementById('total').innerText = tot;
+      const ship = document.getElementById('ship-msg');
+      ship.innerText = tot >= 999 ? '🎉 You unlocked FREE Express Shipping!' : `Add ₹${999 - tot} more for Free Shipping`;
+      document.getElementById('items').innerHTML = cart.length
+        ? cart.map((i, idx) => `<div class="c-item"><span>${i.name}</span><div><b>₹${i.price}</b><button type="button" class="rm" onclick="removeCart(${idx})">✕</button></div></div>`).join('')
+        : 'Your bag is empty.';
+    }
+    function checkoutWA() {
+      if (!cart.length) return alert('Your bag is empty!');
+      const tot = cart.reduce((s, i) => s + i.price, 0);
+      const list = cart.map(i => `${i.name} (₹${i.price})`).join(', ');
+      window.open(`https://wa.me/917041974293?text=${encodeURIComponent('Hi Dwarkesh Energy, I want to order: ' + list + ' | Total: ₹' + tot)}`, '_blank', 'noopener,noreferrer');
+    }
+    function filterProd(cat, btn) {
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.prod').forEach(p => {
+        p.style.display = (cat === 'all' || p.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

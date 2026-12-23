@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dwarkesh Energy — Web Development & Digital Solutions</title>
+  <meta name="description" content="Fast, mobile-first websites for local businesses, D2C brands, startups, and agencies by Dwarkesh Energy." />
+  <meta property="og:title" content="Dwarkesh Energy — Web Development & Digital Solutions" />
+  <meta property="og:description" content="Fast, mobile-first websites for local businesses, D2C brands, startups, and agencies by Dwarkesh Energy." />
+  <meta property="og:image" content="./logo.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    h1, h2, h3, .logo-text { font-family: 'Outfit', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #06060a;
+      color: #f4f4f5;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 35%, rgba(129, 140, 248, 0.1), transparent 40%);
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 6%;
+      background: rgba(6, 6, 10, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-img { height: 40px; width: auto; border-radius: 8px; background: #fff; padding: 2px 6px; object-fit: contain; }
+    .logo-text { font-weight: 900; font-size: 1.25rem; color: #fff; letter-spacing: 0.3px; }
+    .logo-text span { color: #38bdf8; text-shadow: 0 0 18px rgba(56, 189, 248, 0.8); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: #a1a1aa; text-decoration: none; font-size: 0.95rem; font-weight: 600; transition: 0.25s; }
+    .nav-links a:hover { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.45); }
+
+    .btn {
+      background: linear-gradient(135deg, #0284c7, #6366f1);
+      color: #fff !important;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      transition: 0.3s;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.35);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(56, 189, 248, 0.65); }
+    .btn-outline {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 11px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    .btn-outline:hover { border-color: #38bdf8; color: #38bdf8; box-shadow: 0 0 20px rgba(56, 189, 248, 0.25); transform: translateY(-2px); }
+
+    .hero { text-align: center; padding: 80px 6% 55px; max-width: 880px; margin: auto; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #38bdf8;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+    }
+    .hero h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); line-height: 1.12; margin-bottom: 18px; letter-spacing: -0.5px; }
+    .hero h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.45));
+    }
+    .hero p { color: #a1a1aa; font-size: 1.06rem; max-width: 620px; margin: 0 auto 30px; }
+    .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .section { padding: 65px 6%; max-width: 1140px; margin: auto; }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.75rem, 4vw, 2.2rem);
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #ffffff, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .section-sub { text-align: center; color: #a1a1aa; margin-bottom: 34px; }
+
+    .filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 34px; }
+    .filter-btn {
+      background: rgba(24,24,27,0.85);
+      color: #a1a1aa;
+      border: 1px solid #27272a;
+      padding: 9px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.25s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #38bdf8;
+      color: #06060a;
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.5);
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 26px; }
+    .card {
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.3s;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.65); transform: translateY(-6px); box-shadow: 0 16px 38px rgba(56, 189, 248, 0.16); }
+    .thumb-wrap { position: relative; height: 200px; overflow: hidden; background: #111; }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; transition: 0.45s ease; display: block; }
+    .card:hover .thumb-wrap img { transform: scale(1.07); }
+    .tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(6, 6, 10, 0.85);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+    .card-body { padding: 22px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 8px; color: #fff; }
+    .card p { color: #a1a1aa; font-size: 0.93rem; margin-bottom: 16px; }
+    .features { list-style: none; margin-bottom: 20px; font-size: 0.86rem; color: #d4d4d8; }
+    .features li { margin-bottom: 6px; }
+    .card-actions a { width: 100%; text-align: center; font-size: 0.92rem; padding: 11px; }
+
+    .service-card { background: rgba(24,24,27,0.72); border: 1px solid rgba(255,255,255,0.08); padding: 26px; border-radius: 16px; transition: 0.3s; }
+    .service-card:hover { border-color: rgba(129, 140, 248, 0.55); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.16); transform: translateY(-4px); }
+    .service-card h3 { color: #38bdf8; margin-bottom: 8px; font-size: 1.2rem; text-shadow: 0 0 12px rgba(56, 189, 248, 0.35); }
+    .service-card p { color: #a1a1aa; font-size: 0.93rem; }
+
+    .contact-box { background: rgba(24,24,27,0.78); border: 1px solid rgba(255,255,255,0.1); padding: 30px; border-radius: 18px; max-width: 560px; margin: auto; box-shadow: 0 20px 45px rgba(0,0,0,0.4); }
+    input, select, textarea { width: 100%; padding: 13px; margin-bottom: 14px; background: #09090b; border: 1px solid #3f3f46; color: #fff; border-radius: 10px; font-family: inherit; font-size: 0.95rem; transition: 0.2s; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.28); }
+
+    footer { text-align: center; padding: 32px 6%; border-top: 1px solid rgba(255,255,255,0.08); color: #71717a; font-size: 0.9rem; margin-top: 40px; }
+
+    .social-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+    .s-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 50px; font-weight: 600; font-size: 0.9rem; text-decoration: none; color: #fff !important; transition: 0.25s; }
+    .s-btn:hover { transform: translateY(-3px); filter: brightness(1.1); }
+    .s-wa { background: #25d366; box-shadow: 0 4px 15px rgba(37,211,102,0.3); }
+    .s-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); box-shadow: 0 4px 15px rgba(220,39,67,0.3); }
+    .s-gm { background: #ea4335; box-shadow: 0 4px 15px rgba(234,67,53,0.3); }
+    .s-li { background: #0a66c2; box-shadow: 0 4px 15px rgba(10,102,194,0.3); }
+
+    @media (max-width: 600px) {
+      .nav-links a:not(.btn) { display: none; }
+      .hero { padding: 55px 5% 40px; }
+      .logo-text { font-size: 1.08rem; }
+      .nav-logo-img { height: 34px; }
+      .btn { padding: 9px 16px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="nav-brand">
+      <img src="./logo.png" alt="Dwarkesh Energy Logo" class="nav-logo-img" />
+      <span class="logo-text">Dwarkesh<span>Energy</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#projects">Live Demos</a>
+      <a href="#services">Services</a>
+      <a href="#contact" class="btn">Contact Us</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="badge">✨ Dwarkesh Energy • Web & Digital Growth</div>
+    <h1>We Build High-Converting <span>Websites</span> That Bring Real Clients</h1>
+    <p>Fast, mobile-first websites for local businesses, D2C brands, startups, and agencies—designed to turn visitors into WhatsApp leads and sales.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn">Explore Live Demos</a>
+      <a href="#contact" class="btn-outline">Connect With Us</a>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <h2 class="section-title">Featured Live Demos</h2>
+    <p class="section-sub">Click "Live Preview" on any project to test the full interactive experience.</p>
+
+    <div class="filters">
+      <button type="button" class="filter-btn active" onclick="filterProjects('all', this)">All Demos</button>
+      <button type="button" class="filter-btn" onclick="filterProjects('business', this)">Local Business</button>
+      <button type="button" class="filter-btn" onclick="filterProjects('ecommerce', this)">E-Commerce</button>
+      <button type="button" class="filter-btn" onclick="filterProjects('saas', this)">SaaS / AI</button>
+      <button type="button" class="filter-btn" onclick="filterProjects('agency', this)">Agency</button>
+    </div>
+
+    <div class="grid" id="project-grid">
+      <div class="card project-item" data-category="business">
+        <div class="thumb-wrap">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Aura Dental Studio" loading="lazy" />
+          <span class="tag">LOCAL BUSINESS</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>Aura Dental & Aesthetics Studio</h3>
+            <p>Luxury wellness & clinic booking site with ivory-emerald theme and instant slot selection.</p>
+            <ul class="features">
+              <li>✓ Interactive Time-Slot Picker</li>
+              <li>✓ Direct WhatsApp Appointment Flow</li>
+              <li>✓ Photo-Driven Service Cards</li>
+            </ul>
+          </div>
+          <div class="card-actions"><a href="./booking.html" target="_blank" rel="noopener noreferrer" class="btn">Live Preview ↗</a></div>
+        </div>
+      </div>
+
+      <div class="card project-item" data-category="ecommerce">
+        <div class="thumb-wrap">
+          <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=800&q=80" alt="VELOURA Store" loading="lazy" />
+          <span class="tag">D2C E-COMMERCE</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>VELOURA Botanical Skincare</h3>
+            <p>Minimalist editorial storefront built for high mobile conversion and smooth shopping.</p>
+            <ul class="features">
+              <li>✓ Category Filter & Live Cart Drawer</li>
+              <li>✓ Dynamic Free-Shipping Progress Bar</li>
+              <li>✓ Add / Remove Items Instantly</li>
+            </ul>
+          </div>
+          <div class="card-actions"><a href="./store.html" target="_blank" rel="noopener noreferrer" class="btn">Live Preview ↗</a></div>
+        </div>
+      </div>
+
+      <div class="card project-item" data-category="saas">
+        <div class="thumb-wrap">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="VortexAI" loading="lazy" />
+          <span class="tag">SAAS / AI TOOL</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>VortexAI Growth Engine</h3>
+            <p>Futuristic cyber-dark glassmorphism landing page tailored for AI tools and startups.</p>
+            <ul class="features">
+              <li>✓ Dashboard Visual + Bento Grid</li>
+              <li>✓ Monthly / Yearly Pricing Toggle</li>
+              <li>✓ Glowing Cyber-Violet UI</li>
+            </ul>
+          </div>
+          <div class="card-actions"><a href="./saas.html" target="_blank" rel="noopener noreferrer" class="btn">Live Preview ↗</a></div>
+        </div>
+      </div>
+
+      <div class="card project-item" data-category="agency">
+        <div class="thumb-wrap">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="KINETIC Studio" loading="lazy" />
+          <span class="tag">AGENCY / BRAND</span>
+        </div>
+        <div class="card-body">
+          <div>
+            <h3>KINETIC Digital Studio</h3>
+            <p>Bold Swiss-editorial agency site focused on high-impact typography and client ROI.</p>
+            <ul class="features">
+              <li>✓ Visual Case-Study Showcase</li>
+              <li>✓ High-Contrast Editorial Layout</li>
+              <li>✓ Strategy Call Lead Form</li>
+            </ul>
+          </div>
+          <div class="card-actions"><a href="./agency.html" target="_blank" rel="noopener noreferrer" class="btn">Live Preview ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2 class="section-title">What We Build For You</h2>
+    <p class="section-sub">Complete end-to-end web solutions tailored for your business growth.</p>
+    <div class="grid">
+      <div class="service-card"><h3>Business & Booking Sites</h3><p>Get daily customer inquiries directly on your WhatsApp with Google-friendly local websites.</p></div>
+      <div class="service-card"><h3>D2C Online Stores</h3><p>Sell your products online with clean catalogs, fast loading speed, and smooth cart experience.</p></div>
+      <div class="service-card"><h3>High-Converting Landing Pages</h3><p>Modern SaaS, agency, and ad-campaign pages built to maximize your conversion rates.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 class="section-title">Let's Build Your Website</h2>
+    <p class="section-sub">Send your details below or connect directly on WhatsApp, Instagram, Gmail & LinkedIn.</p>
+    <form class="contact-box" onsubmit="sendWhatsApp(event)">
+      <input type="text" id="cname" placeholder="Your Name" required />
+      <select id="ctype">
+        <option value="Local Business Website">Local Business Website</option>
+        <option value="D2C E-Commerce Store">D2C E-Commerce Store</option>
+        <option value="SaaS / Startup Landing Page">SaaS / Startup Landing Page</option>
+        <option value="Agency / Portfolio Website">Agency / Portfolio Website</option>
+      </select>
+      <textarea id="cmsg" rows="3" placeholder="Briefly tell us about your business or requirements..." required></textarea>
+      <button type="submit" class="btn" style="width:100%;">Message Dwarkesh Energy on WhatsApp</button>
+    </form>
+
+    <div class="social-btns">
+      <a href="https://wa.me/917041974293" target="_blank" rel="noopener noreferrer" class="s-btn s-wa">💬 WhatsApp</a>
+      <a href="https://www.instagram.com/dwarkesh_energy777?evlk=MTFmN2U3YnlpeGl0cg==" target="_blank" rel="noopener noreferrer" class="s-btn s-ig">📸 Instagram</a>
+      <a href="mailto:dwarkeshenergy3101@gmail.com" class="s-btn s-gm">✉️ Gmail</a>
+      <a href="https://www.linkedin.com/in/indrajitsinh-solanki-14592844a?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="s-btn s-li">💼 LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Dwarkesh Energy • Indrajitsinh Solanki</p>
+  </footer>
+
+  <script>
+    function filterProjects(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.project-item').forEach(item => {
+        item.style.display = (category === 'all' || item.dataset.category === category) ? 'flex' : 'none';
+      });
+    }
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('cname').value.trim();
+      const type = document.getElementById('ctype').value;
+      const msg = document.getElementById('cmsg').value.trim();
+      const text = `Hi Dwarkesh Energy, I am ${name}. I need a ${type}. Details: ${msg}`;
+      window.open(`https://wa.me/917041974293?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+  </script>
+</body>
+</html>
